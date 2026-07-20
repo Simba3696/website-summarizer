@@ -7,11 +7,8 @@ from scraper import fetch_website_contents
 
 load_dotenv()
 
-groq_api_key = os.getenv("GROQ_API_KEY")
-if not groq_api_key:
-    raise ValueError("GROQ_API_KEY is not set in .env")
-
-groq_api_base_url = os.getenv("GROQ_API_BASE_URL", "https://api.groq.com/openai/v1")
+groq_api_key = os.getenv("GROQ_API_KEY", "")
+groq_api_base_url = os.getenv("GROQ_API_BASE_URL", "")
 
 os.environ["OPENAI_API_KEY"] = groq_api_key
 os.environ["OPENAI_BASE_URL"] = groq_api_base_url
